@@ -1,0 +1,406 @@
+## 数据库编程
+
+### 1.数据库基础知识
+
+#### 数据（Data）
+
+-   **数据**是描述事物的符号记录。
+-   **数据的表现形式**：数值、文字、图形、图像、音频、视频等
+
+#### 数据库（DataBase,DB）
+
+-   数据库是存放数据的仓库，是指**长期存储**在计算机内的、**有组织的**、**可共享**的数据集合。
+-   数据库中的数据按一定的数据模型组织，描述和存储，具有较小的冗余度、较高的数据独立性，可以为各种用户共享。
+
+#### 数据库管理系统（DataBaseManagement System,**DBMS**）
+
+-   数据库管理系统是数据库系统的一个重要组成部分，它是位于用户与操作系统之间的一层数据管理软件。
+
+-   数据库系统是指在计算机系统中引入数据库后的系统。
+
+-   数据库系统的构成：
+
+    ​	数据库(DB)
+
+    ​	数据库管理系统(DBMS)
+
+    ​	数据库管理员(DBA)
+
+    ​	数据库应用程序(DBAP)
+
+    ​	用户(user)
+
+### 2.JDBC简介
+
+#### Java使用JDBC操作数据库。
+
+#### 什么是JDBC？
+
+-   Java DataBase Connectivity
+-   **JDBC为Java程序提供了访问数据库的API**，它由一些Java类和接口组成。
+-   **Java应用程序与数据库的连接纽带**
+
+#### JDBC能做什么？
+
+-   与一个数据库建立连接。
+-   向已连接的数据库发送SQL语句。
+-   处理SQL语句返回的结果。
+
+#### 为什么使用JDBC？
+
+JDBC的主要作用包括：提供统一的数据库访问方式：JDBC定义了一套标准的API，使得Java程序可以以一种统一的方式访问不同的数据库系统。简化数据库操作：JDBC API提供了丰富的方法来执行SQL语句和管理数据库连接，极大地简化了数据库编程的复杂性。支持事务处理和批处理：JDBC支持事务控制和批处理操作，提高了数据处理的效率和可靠性。增强代码的可移植性：由于JDBC是基于Java语言的，所以使用JDBC编写的数据库访问代码具有很好的跨平台性和可移植性。总的来说，JDBC在Java应用程序与数据库之间起到了桥梁的作用，它不仅简化了数据库编程的难度，还提高了代码的通用性和可维护性。
+
+#### JDBC特点
+
+-   JDBC操作不同的数据库仅仅是连接方式上的差异而已，一旦建立连接，就可以采用相同的方法实现数据库表的查询、修改和删除等操作。
+-   程序员使用JDBC进行编程时，可以不关心它所要操作的数据库是哪个厂家的产品。
+
+### 3.JDBC常用API
+
+#### JDBC API提供的基本功能
+
+-   建立与一个数据源的连接。
+-   向数据源发送查询和更新语句。
+-   处理得到的结果。 
+
+#### 驱动程序管理
+
+-   **java.sql.Driver**提供数据库驱动程序信息，是所有JDBC驱动程序必须实现的接口，该接口专门提供给数据库厂商使用。
+-   **java.sql.DriverManager** 提供管理一组JDBC驱动程序所需的基本服务，包括加载所有数据库驱动器，以及根据用户的连接请求驱动相应的数据库驱动器建立连接。
+-   **java.sql.DrivePropertyInfo** 提供驱动程序与建立连接相关的特性。
+
+#### 数据库连接
+
+java.sql.Connection 表示与特定数据库的连接，通过连接执行SQL语句并获取SQL语句执行结果。
+
+**常用方法**：
+
+-   **Statement createStatement()**：该方法用于返回一个向数据库发送语句的Statement对象。
+-   **createStatement(int resultSetType, int resultSetConcurrency)**：创建一个Statement对象，该对象将生成具有给定类型和并发性的ResultSet对象。
+-   **isReadOnly()**：查询Connection对象是否处于只读模式。
+-   **setReadOnly()**：设置当前Connection对象的读/写模式，默认是非只读模式。
+-   **commit()**：使所有上一次提交/回滚后进行的更改成为持久更改，并释放Connection对象当前持有的所有数据库锁。
+-   **rollback()** 取消在当前事务中进行的所有更改，并释放Connection对象当前持有的所有数据库锁。
+    -   **setAutoCommit(boolean b)**：设置自动提交模式。
+-   **close()**：立即释放Connection对象的数据库和JDBC资源。
+
+#### SQL 语句
+
+java.sql.Statement Statement是执行数据库操作的一个重要接口，用于执行静态SQL语句，并返回一个结果对象，Statement接口对象可通过Connection实例的createStatement()方法获得，该对象会把静态SQL语句发送到数据库编译执行，返回数据库处理结果。
+java.sql.PreparedStatement PreparedStatement是Statement的子接口，用于执行预编译的SQL语句。该接口扩展了带有参数SQL语句的执行操作，应用接口中的SQL语句可以使用占位符“ ？”来代替其参数，然后通过setXxx()方法为SQL语句的参数赋值。
+java.sql.CallableStatement 用来执行SQL的存储过程。
+
+#### 数据
+
+**java.sql.ResultSet** ResultSet接口用于保存JDBC执行查询时返回的结果集，该结果集封装在一个逻辑表格中。
+
+### 4.搭建数据库编程环境
+
+#### Java数据库驱动程序
+
+-   JDBC调用本地的纯Java驱动程序和相应的数据库建立连接。
+
+#### JDBC驱动准备
+
+-   下载JDBC数据库驱动
+-   加载JDBC数据库驱动
+
+#### 数据库准备
+
+-   官网下载并安装MySQL数据库
+-   启动数据库
+-   注册用户
+-   登录数据库服务器
+
+### 5.数据库基本操作
+
+#### 数据库程序的基本开发步骤
+
+-   加载驱动
+    -   Class.forName("com.mysql.cj.jdbc.Driver");
+        Class.forName 方法用于动态加载并注册指定的类，
+        加载并注册 MySQL JDBC 驱动程序，使得该驱动程序能够被使用。
+        “com.mysql.cj.jdbc.Driver”是从 MySQL Connector/J 8.0 版本更新的类名
+-   连接数据库
+    -   String URL = "jdbc:mysql://localhost:3306/test?useSSL=true&characterEncoding=utf-8";
+        Connection con= DriverManager.getConnection(URL, user, password);
+        在数据库编程中，URL是用来指定数据库服务器位置的字符串。 
+        jdbc:mysql://表示使用的是MySQL数据库驱动程序。
+        localhost表示数据库服务器运行在本地主机。
+        3306是MySQL数据库服务器默认使用的端口号。
+        test表示要连接的数据库名
+        ?useSSL=true&characterEncoding=utf-8表示附加的连接属性，
+        DriverManager 提供管理JDBC驱动程序所需的基本服务，并建立连接。
+-   发送SQL语句
+-   处理返回结果
+    -   Statement用于执行静态SQL语句，并返回一个结果对象，Statement接口对象可通过Connection实例的createStatement()方法获得，
+        创建一个 Statement 对象stmt，用于向数据库发送SQL语句。
+        使用 stmt.executeQuery(sql) 执行查询，并将结果保存到 ResultSet 对象中。 
+        ResultSet接口用于保存JDBC执行查询时返回的结果集，该结果集封装在一个逻辑表格中。
+        Statement stmt = con.CreateSatement()
+        ResultSet rs = stmt.executeQuery(sql);
+-   关闭资源
+    -   在数据库编程中，管理资源的释放非常重要，以确保系统性能和资源的有效使用。关闭 ResultSet、Statement 和 Connection 是为了正确释放资源，避免潜在的资源泄漏和其他问题。
+        rs.close();  stmt.close();  con.close();
+
+#### JDBC API中重要的接口和类
+
+```java
+import java.sql.*;
+public class Example12_1 {
+public static void main(String[] args) throws Exception {
+    String Driver = "com.mysql.cj.jdbc.Driver";
+    String URL = "jdbc:mysql://localhost:3306/edu?useSSL=true&characterEncoding=utf-8";
+    String user = "root";
+    String password = "111111";
+    try {
+	Class.forName(Driver);
+	System.out.println("加载数据库驱动成功");
+	Connection con= DriverManager.getConnection(URL, user, 									password);	System.out.println("连接数据库成功");
+	con.close();
+	}
+    catch (SQLException e) {e.printStackTrace(); }
+    catch(ClassNotFoundException e){ }}}
+
+```
+
+
+
+#### 数据库应用开发基本方法
+
+-   建立与数据库的连接
+-   执行SQL语句
+-   处理结果集
+-   关闭数据库连接
+
+```java
+import java.sql.*;
+public class Example12_1 {
+public static void main(String[] args) throws Exception {
+    String Driver = "com.mysql.cj.jdbc.Driver";
+    String URL = "jdbc:mysql://localhost:3306/edu?useSSL=true&characterEncoding=utf-8";
+    String user = "root";
+    String password = "111111";
+    try {
+	Class.forName(Driver);
+	System.out.println("加载数据库驱动成功");
+	Connection con= DriverManager.getConnection(URL, user, 									password);	System.out.println("连接数据库成功");
+	con.close();
+	}
+    catch (SQLException e) {e.printStackTrace(); }
+    catch(ClassNotFoundException e){ }}}
+
+---
+改进的异常处理
+
+catch (SQLException e) { 
+	System.err.println("SQL Exception: " + e.getMessage());
+	 e.printStackTrace(); 
+} 
+catch (ClassNotFoundException e) { 
+	System.err.println("Class not found: " + e.getMessage());
+	 e.printStackTrace();
+ }
+
+
+```
+
+
+
+#### 创建数据库与表
+
+| 格式   | CREATE TABLE ＜表名＞(  ＜列名＞＜数据类型＞［列级完整性约束条件］  [，＜列名＞＜数据类型＞［列级完整性约束条件］…  ］  [，＜表级完整性约束条件＞］)； |
+| ---- | ---------------------------------------- |
+|      |                                          |
+
+【例】创建如表所示课程表“Course”，其中课程编号不能为空，值唯一。
+
+| 字段名    | 字段类型    | 字段大小 | 是否为主键 |
+| ------ | ------- | ---- | ----- |
+| Cno    | CHAR    | 8    | 是     |
+| Cname  | CHAR    | 10   | 否     |
+| Cscore | INTEGER | 默认   | 否     |
+
+```
+CREATE TABLE Course(
+Cno        CHAR(8)  NOT NULL               
+               UNIQUE PRIMARY KEY，
+Cname   CHAR(10)，
+Cscore   INTEGER )；
+```
+
+创建数据库与表，插入、修改、删除表中数据都属于数据库更新操作，应用Statement对象调用**ExecuteUpdate**(String
+sql)方法执行相应的SQL语句，返回一个int类型数值，表明受影响的记录数。
+
+```java
+import java.sql.*;
+public class Example12_2 {
+public static void main(String[] args) throws Exception {
+
+String Driver = "com.mysql.cj.jdbc.Driver";
+String URL="jdbc:mysql://localhost:3306/edu?useSSL=true&characterEncoding=utf-8";
+String user = "root";
+String password = "111111";
+try {
+Class.forName(Driver);
+System.out.println("加载数据库驱动成功！");
+Connection con = DriverManager.getConnection(URL, 								user, password);
+System.out.println("连接数据库edu成功！");
+Statement stat = con.createStatement();
+//创建新数据库edun
+String sql = "CREATE DATABASE edun character set utf8 collate utf8_general_ci";
+stat.executeUpdate(sql);
+System.out.println("数据库 edun创建成功！");
+// 使用新数据库edun
+sql = "USE edun";
+stat.executeUpdate(sql);
+sql = "CREATE TABLE student(" +
+	 "sNo CHAR(12) PRIMARY KEY,sName VARCHAR(10),"+
+	 "sSex VARCHAR(2),sCollege VARCHAR(20)," +
+	 "sClass VARCHAR(20),sHeight FLOAT,"+ 
+	 "sWeight FLOAT,sBirthday DATE" + ")";
+stat.executeUpdate(sql);
+System.out.println("数据表 student创建成功！");
+stat.close();
+con.close();
+} catch (SQLException e) {
+e.printStackTrace();
+} catch (ClassNotFoundException e) {}}}
+
+```
+
+#### 插入数据
+
+将新元组插入到指定表中
+
+| 格式   | INSERT INTO <表名> [(<属性列1> [，<属性列2> ]… ) ]  VALUES ( <常量1> [，<常量2> ] …）； |
+| ---- | ---------------------------------------- |
+|      |                                          |
+
+【例】将一门课程的记录插入到Course表中。课程编号为“0005”，课程名为“体育”，学分为2。
+
+```
+INSERT INTO Course (Cno，Cname，Cscore) 
+                        VALUES ('0005'，'体育'，2 ) ；
+```
+
+```java
+String Driver = "com.mysql.cj.jdbc.Driver";
+String URL = "jdbc:mysql://localhost:3306/edun?useSSL=true&characterEncoding=utf-8";
+String user = "root";
+String password = "111111";
+try {
+    Class.forName(Driver); //加载数据库驱动
+    Connection con = DriverManager.getConnection(URL, user, password）；//建立数据库连接
+
+  ִ  Statement stat = con.createStatement();  //实例化Statement对象执行sql语句
+    String sql;
+   int count = 0;
+    //插入4名学生的数据到student表中
+   sql = "INSERT INTO student VALUES(" + 
+          "'202007140101','张晓哲','男','计算机与信息技术学院','计201’,”+
+          "170.1,150.1,'2002-09-01'" + ")";
+    count += stat.executeUpdate(sql);
+sql = "INSERT INTO student VALUES(" + 
+"'202007140102','王月','女','计算机与信息技术学院','计201’,”+
+ "165.2,100.2,'2002-07-11'" + ")";
+count += stat.executeUpdate(sql);
+sql = "INSERT INTO student VALUES(" +
+ "'202007140201','李家明','男','计算机与信息技术学院','计202’,”+
+ "175.5,140.3,'2002-09-17'" + ")";
+count += stat.executeUpdate(sql);
+sql = "INSERT INTO student VALUES(" +
+ "'202007140202','赵明明','女','计算机与信息技术学院','计202’,”+
+ "162.2,120.3,'2002-06-02'" + ")";
+count += stat.executeUpdate(sql);
+System.out.println("成功插入"+count+"名学生数据");
+stat.close();
+con.close();
+} catch (SQLException e) {
+	e.printStackTrace();
+} catch (ClassNotFoundException e) {}
+
+```
+
+#### 查询数据
+
+-   查询数据表满足特定条件的数据信息，属于数据库**检索**操作，应用Statement接口中的**ExecuteQuery()**方法执行**SELECT**查询语句，返回一个ResultSet型的结果集。通过遍历查询结果集的内容，才能够获得SQL语句执行的查询结果。
+-   在结果集中通过游标控制具体记录的访问，**游标**指向结果集中的当前记录。每次调用ResultSet类的**next()**方法将使游标自顶向下移到下一行，作为用户可操作的当前行，就可执行数据读取。
+
+| 格式   | SELECT [ ALL\|DISTINCT]＜目标列表达式＞[,＜目标列表达式＞] …  FROM ＜表名或视图名＞ [，＜表名或视图名＞] …  [ WHERE ＜条件表达式＞ ][ GROUP BY ＜列名1＞ [ HAVING ＜条件表达式＞] ]  [ ORDER BY ＜列名2＞ [ASC︱DESC] ]； |
+| ---- | ---------------------------------------- |
+| 功能   | SELECT子句指明要查询的目标列；  FROM子句指明被查询的表或视图；  WHERE子句指明查询条件；  GROUP BY子句指明如何对查询结果进行分组；  HAVING条件子句，它决定着整个记录的取舍条件；  ORDER BY子句指明查询结果如何排序。 |
+
+```java
+Statement stat = con.createStatement();
+String sql = "SELECT * FROM student";
+ResultSet rs = stat.executeQuery(sql);
+System.out.println("-------所有学生基本信息查询结果如下------------");
+System.out.println("学号\t\t姓名\t性别\t二级学院\t\t班级\t身高\t体重\t生日");
+while (rs.next()) {
+	System.out.print(rs.getString("sNo") + "\t");
+	System.out.print(rs.getString("sName") + "\t");
+	System.out.print(rs.getString("sSex") + "\t");
+	System.out.print(rs.getString("sCollege") + "\t");
+	System.out.print(rs.getString("sClass") + "\t");
+	System.out.print(rs.getFloat("sHeight") + "\t");
+	System.out.print(rs.getFloat("sWeight") + "\t");
+	System.out.println(rs.getDate("sBirthday") + "\t");
+}
+sql = "SELECT * FROM student where sClass='201'";
+rs = stat.executeQuery(sql);
+System.out.println("---------计201班学生基本信息查询结果如下-----------");
+System.out.println("学号\t\t姓名\t性别\t二级学院\t\t班级\t身高\t体重\t生日");
+while (rs.next()) {
+	System.out.print(rs.getString(1) + "\t");
+	System.out.print(rs.getString(2) + "\t");
+	System.out.print(rs.getString(3) + "\t");
+	System.out.print(rs.getString(4) + "\t");
+	System.out.print(rs.getString(5) + "\t");
+	System.out.print(rs.getFloat(6) + "\t");
+	System.out.print(rs.getFloat(7) + "\t");
+	System.out.println(rs.getDate(8) + "\t");
+}
+rs.close();
+stat.close();
+con.close();
+
+```
+
+#### 修改数据
+
+| 格式   | UPDATE <表名>  SET <列名>=<值表达式> [，<列名>=<值表达式>]…  [ WHERE <条件表达式> ]； |
+| ---- | ---------------------------------------- |
+| 功能   | 修改表中符合WHERE子句条件的元组，用SET子句中给出的表达式值替代相应的列值，如果省略WHERE子句，则表示要修改表中的所有元组。 |
+
+```java
+（1）修改数据表student中学号为202007140202的学生体重为100。
+（2）修改数据表student中王月同学的生日为2002-12-12。
+Statement stat=con.createStatement();
+String sql="UPDATE student SET sWeight=100 WHERE sNo='202007140202'";
+stat.executeUpdate(sql);//执行修改
+sql="UPDATE student SET sBirthday='2002-12-12' WHERE sName='王月'"; 
+stat.executeUpdate(sql);//执行修改
+stat.close();//关闭操作
+
+```
+
+
+
+#### 删除数据
+
+| 格式   | UPDATE <表名>  SET <列名>=<值表达式> [，<列名>=<值表达式>]…  [ WHERE <条件表达式> ]； |
+| ---- | ---------------------------------------- |
+| 功能   | 修改表中符合WHERE子句条件的元组，用SET子句中给出的表达式值替代相应的列值，如果省略WHERE子句，则表示要修改表中的所有元组。 |
+
+```java
+删除数据表student中所有女生信息
+Statement stat=con.createStatement();
+String sql=" DELETE from student WHERE sSex='女'
+stat.executeUpdate(sql); //执行删除
+stat.close();//关闭操作
+
+```
+
+本章主要介绍了数据库的相关基本概念，JDBC搭建数据库编程环境的方法及步骤，JDBC技术常用类及接口，JDBC编程操作数据库的基本方法。
+
